@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Attendance</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="hero-card">
+            <h1>AI Attendance System</h1>
+            <p>Smart face-based attendance, built with OpenCV and Flask.</p>
+            <div class="hero-buttons">
+                <a href="/register"><button>New Registration</button></a>
+                <a href="/attendance"><button>Start Attendance</button></a>
+                <a href="/dashboard"><button>Dashboard</button></a>
+            </div>
+            <div class="date-time-bar">
+                <div class="date-block">{{ current_date }}</div>
+                <div class="time-block">{{ current_time }}</div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>{{ student_count }}</span>
+                    <small>Students Registered</small>
+                </div>
+                <div class="stat-card">
+                    <span>{{ attendance_count }}</span>
+                    <small>Attendance Records</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

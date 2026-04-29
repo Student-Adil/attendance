@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="table-card">
+            <h1>Attendance Dashboard</h1>
+            {% if records %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in records %}
+                        <tr>
+                            <td>{{ row['Name'] }}</td>
+                            <td>{{ row['Date'] }}</td>
+                            <td>{{ row['Time'] }}</td>
+                            <td>{{ row['Status'] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="empty-state">No attendance records yet. Start a session to create one.</p>
+            {% endif %}
+            <a class="small-link" href="/">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

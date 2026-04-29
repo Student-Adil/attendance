@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MongoDB Atlas Configuration</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <style>
+      .settings-form {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .info-box {
+        background: rgba(56, 189, 248, 0.1);
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        border-left: 4px solid #38bdf8;
+      }
+      .code-block {
+        background: #0f172a;
+        padding: 12px;
+        border-radius: 8px;
+        font-family: monospace;
+        overflow-x: auto;
+        margin: 10px 0;
+        color: #7dd3fc;
+      }
+      .info-box ol {
+        line-height: 2;
+      }
+      .info-box a {
+        color: #7dd3fc;
+        text-decoration: none;
+      }
+      .info-box a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="form-card">
+        <h1>MongoDB Atlas Setup</h1>
+        <div class="info-box">
+          <h3>How to Connect MongoDB Atlas</h3>
+          <ol>
+            <li>
+              Create account at
+              <a href="https://www.mongodb.com/cloud/atlas" target="_blank"
+                >mongodb.com/cloud/atlas</a
+              >
+            </li>
+            <li>Create a free cluster</li>
+            <li>Go to "Connect" and copy your connection string</li>
+            <li>Set the MONGO_URI environment variable</li>
+          </ol>
+        </div>
+
+        <h2>Option 1: Environment Variable (Windows)</h2>
+        <p>Set this in PowerShell before running the app:</p>
+        <div class="code-block">
+          $env:MONGO_URI="mongodb+srv://username:password@cluster.mongodb.net/AI_Attendance?retryWrites=true&w=majority"
+        </div>
+
+        <h2>Option 2: .env File</h2>
+        <p>Create a <code>.env</code> file in your project root:</p>
+        <div class="code-block">
+          MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/AI_Attendance?retryWrites=true&w=majority
+        </div>
+
+        <h2>Current Status</h2>
+        <p>
+          MongoDB:
+          <strong
+            >{% if use_mongodb %}✓ Connected{% else %}✗ Not Connected (using CSV
+            fallback){% endif %}</strong
+          >
+        </p>
+
+        <a class="small-link" href="/">← Back to Home</a>
+      </div>
+    </div>
+  </body>
+</html>
